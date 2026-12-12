@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014905-871A-AbundancyRecordsForPowersOfTwoPlusOneHaveOddExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m,\\,d\\ge 1}d$ and let $h(m)=\\sigma(m)/m$. Put $K(n)=h(2^n+1)$. A positive integer $n$ is a record exponent if $K(i)<K(n)$ for every positive integer $i<n$. List the record exponents in increasing order as $a_1,a_2,\\ldots$.\n\nZelinsky conjectured that $a_r$ is odd for every positive integer $r$.",
+          "title": "Zelinsky’s conjecture on odd exponents at abundancy records for powers of two plus one",
+          "value": "The conjecture would show that every new abundancy record in this sequence occurs at an exponent for which the corresponding integer is divisible by three."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，令 $\\sigma(m)=\\sum_{d\\mid m,\\,d\\ge 1}d$，并定义丰度 $h(m)=\\sigma(m)/m$。令 $K(n)=h(2^n+1)$。若正整数 $n$ 满足对每个正整数 $i<n$ 都有 $K(i)<K(n)$，就称它为纪录指数。将纪录指数按递增顺序记为 $a_1,a_2,\\ldots$。\n\n泽林斯基猜想，对每个正整数 $r$，$a_r$ 都是奇数。",
+          "title": "泽林斯基关于二的幂加一的丰度纪录只出现在奇指数处的猜想",
+          "value": "若猜想成立，这个序列每次刷新丰度纪录时，对应的整数都能被三整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Three, in the paragraphs after Theorem Thirty-Seven, from the bottom of page seventeen to the start of page eighteen. The introduction defines the divisor sum on page one and the abundancy index on page two.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky proposed the parity conjecture, listed the initial record exponents, and proved unboundedness of the abundancy sequence in Theorem Thirty-Seven.",
+        "revision": "65bb5402170283d61c428d2fbf762efe402163da",
+        "sha256": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5"
+      },
+      "state": "preparing",
+      "target_digest": "660639097efbf1444a56a83996c0e7b81589c74eb7769fdff2a6ae857817242f"
+    }
+  }
 }

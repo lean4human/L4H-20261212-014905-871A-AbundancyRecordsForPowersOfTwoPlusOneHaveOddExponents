@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m,\\,d\\ge 1}d$ and let $h(m)=\\sigma(m)/m$.",
+      "id": "abundancy",
+      "lean_fragment": "Finset.sum (Nat.divisors m) (fun d : ℕ => (d : ℚ)) / (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$h(m)=\\sigma(m)/m$. Put $K(n)=h(2^n+1)$.",
+      "id": "power-plus-one-sequence",
+      "lean_fragment": "let K (n : ℕ) : ℚ :=\n    let m : ℕ := 2 ^ n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is a record exponent if $K(i)<K(n)$ for every positive integer $i<n$.",
+      "id": "positive-strict-record",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    (∀ i : ℕ, 0 < i → i < n → K i < K n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the record exponents in increasing order as $a_1,a_2,\\ldots$.\n\nZelinsky conjectured that $a_r$ is odd for every positive integer $r$.",
+      "id": "universal-oddness",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    (∀ i : ℕ, 0 < i → i < n → K i < K n) →\n    Odd n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65bb5402170283d61c428d2fbf762efe402163da",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether every positive exponent that sets a strict record for the abundancy index in this sequence is odd. The paper proves unboundedness of the index along the sequence and hence there are infinitely many records.",
+      "credit": "Joshua Zelinsky posed the conjecture and listed the initial record exponents in his 2023 Integers article. He proved unboundedness of the abundancy sequence in Theorem Thirty-Seven.",
+      "motivation": "Zelinsky studied record values of the abundancy index among integers one greater than a power of two. An odd exponent makes the corresponding integer divisible by three, which motivated the proposed parity pattern.",
+      "statement": "For a positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m,\\,d\\ge 1}d$ and let $h(m)=\\sigma(m)/m$. Put $K(n)=h(2^n+1)$. A positive integer $n$ is a record exponent if $K(i)<K(n)$ for every positive integer $i<n$. List the record exponents in increasing order as $a_1,a_2,\\ldots$.\n\nZelinsky conjectured that $a_r$ is odd for every positive integer $r$.",
+      "title": "Zelinsky’s conjecture on odd exponents at abundancy records for powers of two plus one"
+    },
+    "zh": {
+      "contribution": "猜想断言，每个使这一数列的丰度严格刷新纪录的正整数指数都是奇数。论文证明这列丰度没有上界，因此纪录有无穷多个。",
+      "credit": "约书亚·泽林斯基在二〇二三年发表的论文中提出此猜想并列出最初的纪录指数，又在定理三十七中证明这列丰度没有上界。",
+      "motivation": "泽林斯基研究比二的整数次幂大一的数所形成的丰度纪录。指数为奇数时，对应的整数能被三整除，这是原文提出奇性猜想的动机。",
+      "statement": "对正整数 $m$，令 $\\sigma(m)=\\sum_{d\\mid m,\\,d\\ge 1}d$，并定义丰度 $h(m)=\\sigma(m)/m$。令 $K(n)=h(2^n+1)$。若正整数 $n$ 满足对每个正整数 $i<n$ 都有 $K(i)<K(n)$，就称它为纪录指数。将纪录指数按递增顺序记为 $a_1,a_2,\\ldots$。\n\n泽林斯基猜想，对每个正整数 $r$，$a_r$ 都是奇数。",
+      "title": "泽林斯基关于二的幂加一的丰度纪录只出现在奇指数处的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014905-871A-AbundancyRecordsForPowersOfTwoPlusOneHaveOddExponents",
+  "review_scope": {
+    "boundary_cases": "The exponent one is the first record because its set of earlier positive indices is empty. Exponent zero is excluded, consistent with the paper’s first term. A tie at an earlier index prevents a record.",
+    "correspondence": {
+      "conclusion": "Each exponent satisfying the record condition is odd. The conclusion concerns the exponent indexing the integer whose abundancy is compared.",
+      "correspondence": "Enumerating the strict records in increasing order gives the paper’s sequence. Since it is infinite, quantifying over its positive ranks is equivalent to testing every positive exponent that satisfies the record condition.",
+      "definitions": "The paper defines the sum of positive divisors on page one, the abundancy index on page two, and the abundancy sequence and its strict records on page seventeen.",
+      "hypotheses": "The outer exponent is positive. Its abundancy value exceeds all those at earlier positive exponents. Larger indices and ties are excluded from the record comparison by its two strict inequalities.",
+      "reviewer": "site-review-zof7wR6fBHNhyrQf5cUhhpyPzlgLJ64Do6wF6U1LSnc",
+      "scope": "This is the unnumbered parity conjecture in the last paragraph of page seventeen and the first sentence of page eighteen. The separate odd prime divisibility question starts in the following sentence.",
+      "source_statement": "Section Three of the published paper asks whether all abundancy record exponents for powers of two plus one are odd, across the break between pages seventeen and eighteen."
+    },
+    "dependencies": "The Lean proposition uses Mathlib for natural divisors, rational arithmetic and oddness. Theorem Thirty-Seven justifies infinite enumeration in the exposition. The proposition quantifies directly over strict records.",
+    "domains": "The exponents and divisors are natural numbers subject to the given positivity conditions. The exact quotients are rational numbers, whose order agrees with the abundancy comparisons in the paper.",
+    "nonvacuity": "The first exponent already satisfies the record condition. Theorem Thirty-Seven gives unboundedness so each finite prefix can be exceeded, ensuring infinitely many records.",
+    "preparer": "site-publication-65bb5402170283d61c428d2fbf762efe402163da",
+    "reviewer": "site-review-zof7wR6fBHNhyrQf5cUhhpyPzlgLJ64Do6wF6U1LSnc",
+    "source_sha256": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5",
+    "target_digest": "660639097efbf1444a56a83996c0e7b81589c74eb7769fdff2a6ae857817242f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Three, in the paragraphs after Theorem Thirty-Seven, from the bottom of page seventeen to the start of page eighteen. The introduction defines the divisor sum on page one and the abundancy index on page two.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky proposed the parity conjecture, listed the initial record exponents, and proved unboundedness of the abundancy sequence in Theorem Thirty-Seven.",
+    "revision": "65bb5402170283d61c428d2fbf762efe402163da",
+    "sha256": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5"
+  },
+  "source_digest": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5",
+  "sources": {
+    "README.md": {
+      "sha256": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let K (n : ℕ) : ℚ :=\n    let m : ℕ := 2 ^ n + 1\n    Finset.sum (Nat.divisors m) (fun d : ℕ => (d : ℚ)) / (m : ℚ)\n  ∀ n : ℕ, 0 < n →\n    (∀ i : ℕ, 0 < i → i < n → K i < K n) →\n    Odd n\n",
+    "state": "preparing",
+    "target_digest": "660639097efbf1444a56a83996c0e7b81589c74eb7769fdff2a6ae857817242f"
+  },
+  "target_id": "proposition"
+}

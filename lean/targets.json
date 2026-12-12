@@ -24,6 +24,30 @@
           "value": "若猜想成立，这个序列每次刷新丰度纪录时，对应的整数都能被三整除。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent one is the first record because its set of earlier positive indices is empty. Exponent zero is excluded, consistent with the paper’s first term. A tie at an earlier index prevents a record.",
+        "correspondence": {
+          "conclusion": "Each exponent satisfying the record condition is odd. The conclusion concerns the exponent indexing the integer whose abundancy is compared.",
+          "correspondence": "Enumerating the strict records in increasing order gives the paper’s sequence. Since it is infinite, quantifying over its positive ranks is equivalent to testing every positive exponent that satisfies the record condition.",
+          "definitions": "The paper defines the sum of positive divisors on page one, the abundancy index on page two, and the abundancy sequence and its strict records on page seventeen.",
+          "hypotheses": "The outer exponent is positive. Its abundancy value exceeds all those at earlier positive exponents. Larger indices and ties are excluded from the record comparison by its two strict inequalities.",
+          "reviewer": "site-review-zof7wR6fBHNhyrQf5cUhhpyPzlgLJ64Do6wF6U1LSnc",
+          "scope": "This is the unnumbered parity conjecture in the last paragraph of page seventeen and the first sentence of page eighteen. The separate odd prime divisibility question starts in the following sentence.",
+          "source_statement": "Section Three of the published paper asks whether all abundancy record exponents for powers of two plus one are odd, across the break between pages seventeen and eighteen."
+        },
+        "dependencies": "The Lean proposition uses Mathlib for natural divisors, rational arithmetic and oddness. Theorem Thirty-Seven justifies infinite enumeration in the exposition. The proposition quantifies directly over strict records.",
+        "domains": "The exponents and divisors are natural numbers subject to the given positivity conditions. The exact quotients are rational numbers, whose order agrees with the abundancy comparisons in the paper.",
+        "evidence": {
+          "audit_sha256": "b39930009fff36214eb592c1b5d4bb772ac5bb4cc965086eae721c1d855e5f70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61d5114065eb5b0b06d3a197a262c7d4b794d22e3dc238f6cda3b896e63635e4"
+        },
+        "nonvacuity": "The first exponent already satisfies the record condition. Theorem Thirty-Seven gives unboundedness so each finite prefix can be exceeded, ensuring infinitely many records.",
+        "preparer": "site-publication-65bb5402170283d61c428d2fbf762efe402163da",
+        "reviewer": "site-review-zof7wR6fBHNhyrQf5cUhhpyPzlgLJ64Do6wF6U1LSnc",
+        "source_sha256": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5",
+        "target_digest": "660639097efbf1444a56a83996c0e7b81589c74eb7769fdff2a6ae857817242f"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "65bb5402170283d61c428d2fbf762efe402163da",
         "sha256": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "660639097efbf1444a56a83996c0e7b81589c74eb7769fdff2a6ae857817242f"
     }
   }

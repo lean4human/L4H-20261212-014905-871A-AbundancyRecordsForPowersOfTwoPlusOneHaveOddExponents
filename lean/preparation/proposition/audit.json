@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least positive exponent gives the integer three. Its divisor set consists of one and three, producing abundancy four thirds.",
+      "clause": "abundancy",
+      "conclusion": "The quotient computes the abundancy index used in the paper, preserving the value exactly and so preserving all comparisons.",
+      "definitions": "Page one defines the positive divisor sum. Page two divides this sum by the input. Lean makes both the summed values and the quotient rational.",
+      "dependencies": "Mathlib supplies the finite divisor set of a positive natural number and the rational operations used for the sum and quotient.",
+      "hypotheses": "Every input to the divisor sum has the form of a power of two plus one. It is positive, so the denominator is positive and its positive divisors form a finite set.",
+      "nonvacuity": "For every natural exponent the integer passed to the divisor sum is positive, and one contributes to the sum.",
+      "quantifiers": "For each input to the sequence, every positive divisor of the corresponding positive integer contributes once to its divisor sum.",
+      "scope_and_credit": "These definitions are stated by Joshua Zelinsky in the introduction, on pages one and two, and used in the record discussion in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the sequence evaluates the abundancy of three. The auxiliary sequence also has a value at zero, which the record condition never compares.",
+      "clause": "power-plus-one-sequence",
+      "conclusion": "The local rational sequence is exactly the paper’s sequence on the positive exponents being compared.",
+      "definitions": "The Lean input is obtained by raising two to the exponent and then adding one. The local sequence applies the paper’s abundancy quotient to that integer.",
+      "dependencies": "The Lean definition uses natural exponentiation followed by addition in the natural numbers, then uses the rational abundancy quotient.",
+      "hypotheses": "The base is two and the plus sign is part of the sequence definition. The explicit positivity conditions restrict its use in the record test.",
+      "nonvacuity": "The sequence is defined at every positive exponent because the corresponding integer and its divisor set are defined for each of them.",
+      "quantifiers": "The local sequence is defined on natural exponents. The record predicate subsequently restricts both the current and earlier exponents to positive values.",
+      "scope_and_credit": "Joshua Zelinsky defines the plus one sequence on page seventeen of the 2023 article, immediately before Theorem Thirty-Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive exponent is a record because it has no earlier positive index. Including index zero would contradict the first term: the value at zero is three halves, and the value at one is four thirds.",
+      "clause": "positive-strict-record",
+      "conclusion": "The predicate selects precisely the indices of new strict abundancy records, whose increasing enumeration gives the paper’s record sequence.",
+      "definitions": "The paper gives the general strict record definition with the current value greater than the earlier value. Lean writes the same comparison with the earlier value on the left of the less than sign.",
+      "dependencies": "The record predicate uses natural number order on exponents and exact rational order on abundancies. Unboundedness is used to explain infinite enumeration in the manuscript.",
+      "hypotheses": "Both indices are positive, and the comparison index is strictly smaller than the candidate. All such comparisons must be strict, so an earlier tie defeats the record condition.",
+      "nonvacuity": "The record set contains one. Theorem Thirty-Seven lets a later exponent exceed the maximum of any finite prefix and the first such exponent is a record.",
+      "quantifiers": "The outer universal ranges over positive candidate exponents. For each candidate, the inner universal checks all earlier positive exponents.",
+      "scope_and_credit": "Joshua Zelinsky supplies the record definition and the initial record exponents in the paragraphs after Theorem Thirty-Seven on page seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term is one and is odd. All later record ranks are covered by the same quantifier, and an even exponent would violate the conclusion if it were a strict record.",
+      "clause": "universal-oddness",
+      "conclusion": "Oddness is required for the exponent whenever it is a record. This is the forward implication from the record condition to oddness.",
+      "definitions": "The indexed sequence enumerates the positive strict record exponents in increasing order. Lean uses the equivalent predicate on an arbitrary exponent and the standard predicate for natural number oddness.",
+      "dependencies": "Mathlib supplies natural number oddness. The source theorem guarantees the existence of the infinite enumeration used in prose, while the target uses the strict record implication directly.",
+      "hypotheses": "The only conditions imposed on an exponent are positivity and the strict record test. The paper’s unboundedness theorem ensures that the positive ranks describe an infinite sequence.",
+      "nonvacuity": "The positive record set begins at one and is infinite by unboundedness, so the universal assertion concerns an actual infinite sequence of exponents.",
+      "quantifiers": "Each positive sequence rank refers to one strict record, and each strict record has a positive rank because it has only finitely many earlier exponents.",
+      "scope_and_credit": "Joshua Zelinsky poses the oddness conjecture across pages seventeen and eighteen. The adjacent questions about odd prime divisibility and the factorial limit have separate conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61d5114065eb5b0b06d3a197a262c7d4b794d22e3dc238f6cda3b896e63635e4",
+  "repository": "lean4human/L4H-20261212-014905-871A-AbundancyRecordsForPowersOfTwoPlusOneHaveOddExponents",
+  "reviewer_operation": "site-review-zof7wR6fBHNhyrQf5cUhhpyPzlgLJ64Do6wF6U1LSnc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published source defines the positive divisor sum and abundancy on pages one and two. On page seventeen it defines the sequence for powers of two plus one and requires strict comparison with all earlier indices for a record. The listed first record fixes the positive starting index. Theorem Thirty-Seven implies that the record sequence is infinite, since the first term exceeding the maximum of any finite prefix is a new record. The conjecture spans the final paragraph of page seventeen and the first sentence of page eighteen. Every strict record has a unique finite rank, so the Lean implication for every positive strict record exponent covers every term of the enumeration. The subsequent divisibility question and Conjecture Thirty-Six are independent assertions in the same paper.",
+  "source_digest": "9eac443a67c568538ec28b334cd25c45734c487410695e8239edba02f1a395a5",
+  "target_id": "proposition"
+}
